@@ -45,7 +45,7 @@ verschiedenen Formaten an.
 
 ## Voraussetzungen
 
-- macOS 27.2 oder neuer
+- macOS 15 (Sequoia) oder neuer
 - zum Selbstbauen: Xcode 27.2 oder neuer
 
 Abhängigkeit (wird von Xcode automatisch per Swift Package Manager geladen):
