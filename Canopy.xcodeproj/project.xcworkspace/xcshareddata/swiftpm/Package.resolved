@@ -1,6 +1,15 @@
 {
-  "originHash" : "c23f30057b7fb7814fc6aaa4e08197d6b7a062adf6a5517fe5742a30c99e7941",
+  "originHash" : "04408a62fd78d7c56a08a3ff6c03d5d49ec5f68faff1e64ffddbf787acf9cff1",
   "pins" : [
+    {
+      "identity" : "aboutkit",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/dirkclemens/AboutKit",
+      "state" : {
+        "revision" : "fb4dffb952f376dbdae90a2044f3a3327424a0c3",
+        "version" : "1.0.0"
+      }
+    },
     {
       "identity" : "cocoamqtt",
       "kind" : "remoteSourceControl",

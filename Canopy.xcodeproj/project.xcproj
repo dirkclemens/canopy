@@ -18,6 +18,13 @@
         "up-to-next-major-version": "2.4.2",
       },
     },
+    {
+      "kind": "remote",
+      "repository": "https://github.com/dirkclemens/AboutKit",
+      "version": {
+        "up-to-next-major-version": "1.0.0",
+      },
+    },
   ],
   "files": [
     { "kind": "folder", "path": "Canopy", "target-membership": [ "Canopy" ] },
@@ -50,6 +57,10 @@
         }, {
           "package": "CocoaMQTT",
           "product-name": "CocoaMQTTWebSocket",
+          "build-phase": { "build-phase": "frameworks" },
+        }, {
+          "package": "AboutKit",
+          "product-name": "AboutKit",
           "build-phase": { "build-phase": "frameworks" },
         },
       ],

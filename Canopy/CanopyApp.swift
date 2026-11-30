@@ -1,3 +1,4 @@
+import AboutKit
 import SwiftUI
 
 @main
@@ -25,7 +26,10 @@ struct CanopyApp: App {
             CommandGroup(replacing: .newItem) {
                 NewWindowButton()
             }
+            AboutCommands(configuration: .canopy)
         }
+
+        AboutWindow(configuration: .canopy)
     }
 }
 
