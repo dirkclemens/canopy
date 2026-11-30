@@ -6,7 +6,7 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/dirkclemens/AboutKit",
       "state" : {
-        "revision" : "fb4dffb952f376dbdae90a2044f3a3327424a0c3",
+        "revision" : "c56d084608e8b555402da29b10caaab8683c9de5",
         "version" : "1.0.0"
       }
     },

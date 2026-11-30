@@ -28,8 +28,6 @@ struct CanopyApp: App {
             }
             AboutCommands(configuration: .canopy)
         }
-
-        AboutWindow(configuration: .canopy)
     }
 }
 
