@@ -5,6 +5,13 @@ struct CanopyApp: App {
     /// Saved connections are shared by all windows.
     @State private var store = ConnectionStore()
 
+    init() {
+        // No network calls while the app hosts unit tests.
+        if ProcessInfo.processInfo.environment["XCTestConfigurationFilePath"] == nil {
+            UpdateChecker.checkForUpdate()
+        }
+    }
+
     var body: some Scene {
         // Every window (⌘N) gets its own MQTT connection.
         WindowGroup("Canopy", id: "main") {
