@@ -47,9 +47,9 @@ struct TopicTreeView: View {
     /// The status bar above shows details (including errors), so keep this short.
     private var placeholderTitle: String {
         switch service.state {
-        case .connected: "Warte auf Nachrichten …"
-        case .connecting: "Verbinde …"
-        case .disconnected, .failed: "Keine Verbindung"
+        case .connected: String(localized: "Warte auf Nachrichten …")
+        case .connecting: String(localized: "Verbinde …")
+        case .disconnected, .failed: String(localized: "Keine Verbindung")
         }
     }
 
@@ -80,8 +80,8 @@ struct TopicTreeView: View {
             .disabled(node.subtreeMessageCount == 0)
         Divider()
         let retained = node.retainedTopics
-        Button(retained.count > 1 ? "Retained-Nachrichten löschen (\(retained.count)) …"
-                                  : "Retained-Nachricht löschen …", role: .destructive) {
+        Button(retained.count > 1 ? String(localized: "Retained-Nachrichten löschen (\(retained.count)) …")
+                                  : String(localized: "Retained-Nachricht löschen …"), role: .destructive) {
             onDeleteRetained(node)
         }
         .disabled(retained.isEmpty || service.state != .connected)

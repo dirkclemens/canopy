@@ -60,7 +60,7 @@ struct ImportedFile: Codable, Hashable {
 /// in the Keychain (see `ConnectionStore`).
 struct ConnectionProfile: Codable, Hashable, Identifiable {
     var id = UUID()
-    var name: String = "Neue Verbindung"
+    var name: String = String(localized: "Neue Verbindung")
     var protocolVersion: MQTTProtocolVersion = .v311
     var transport: MQTTTransport = .mqtt
     var host: String = "localhost"
@@ -107,14 +107,14 @@ struct ConnectionProfile: Codable, Hashable, Identifiable {
     var usesClientCertificate: Bool { clientCertificate != nil || clientKey != nil }
 
     var validationError: String? {
-        if host.trimmingCharacters(in: .whitespaces).isEmpty { return "Host fehlt" }
-        if !(1...65535).contains(port) { return "Ungültiger Port" }
-        if clientID.trimmingCharacters(in: .whitespaces).isEmpty { return "Client-ID fehlt" }
+        if host.trimmingCharacters(in: .whitespaces).isEmpty { return String(localized: "Host fehlt") }
+        if !(1...65535).contains(port) { return String(localized: "Ungültiger Port") }
+        if clientID.trimmingCharacters(in: .whitespaces).isEmpty { return String(localized: "Client-ID fehlt") }
         if subscriptions.allSatisfy({ $0.topic.trimmingCharacters(in: .whitespaces).isEmpty }) {
-            return "Mindestens ein Topic abonnieren"
+            return String(localized: "Mindestens ein Topic abonnieren")
         }
         if transport.usesTLS && (clientCertificate == nil) != (clientKey == nil) {
-            return "Für mTLS werden Client-Zertifikat und privater Schlüssel benötigt"
+            return String(localized: "Für mTLS werden Client-Zertifikat und privater Schlüssel benötigt")
         }
         return nil
     }

@@ -64,7 +64,7 @@ final class ConnectionStore {
             }
             profiles = loaded
         } catch {
-            lastError = "Verbindungen konnten nicht geladen werden: \(error.localizedDescription)"
+            lastError = String(localized: "Verbindungen konnten nicht geladen werden: \(error.localizedDescription)")
         }
     }
 
@@ -74,7 +74,7 @@ final class ConnectionStore {
             encoder.outputFormatting = [.prettyPrinted, .sortedKeys]
             try encoder.encode(profiles).write(to: fileURL, options: .atomic)
         } catch {
-            lastError = "Verbindungen konnten nicht gespeichert werden: \(error.localizedDescription)"
+            lastError = String(localized: "Verbindungen konnten nicht gespeichert werden: \(error.localizedDescription)")
         }
     }
 }

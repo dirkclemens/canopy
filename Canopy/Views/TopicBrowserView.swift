@@ -45,8 +45,8 @@ struct TopicBrowserView: View {
             exportDocument = nil
         }
         .confirmationDialog(retainedToDelete.count == 1
-                                ? "Retained-Nachricht auf „\(retainedToDelete[0])“ löschen?"
-                                : "\(retainedToDelete.count) Retained-Nachrichten löschen?",
+                                ? String(localized: "Retained-Nachricht auf „\(retainedToDelete[0])“ löschen?")
+                                : String(localized: "\(retainedToDelete.count) Retained-Nachrichten löschen?"),
                             isPresented: Binding(get: { !retainedToDelete.isEmpty },
                                                  set: { if !$0 { retainedToDelete = [] } })) {
             Button("Löschen", role: .destructive) {

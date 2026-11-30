@@ -12,6 +12,9 @@ enum PayloadFormat: String, CaseIterable, Identifiable {
     case decimal = "Dezimal"
 
     var id: String { rawValue }
+
+    /// Name shown in the UI; the raw value stays as stored.
+    var title: String { String(localized: String.LocalizationValue(rawValue)) }
 }
 
 /// Detected content type of a payload.
@@ -22,6 +25,9 @@ enum PayloadKind: String {
     case number = "Zahl"
     case text = "Text"
     case binary = "Binär"
+
+    /// Name shown in the UI; the raw value stays as is.
+    var title: String { String(localized: String.LocalizationValue(rawValue)) }
 }
 
 enum PayloadFormatter {

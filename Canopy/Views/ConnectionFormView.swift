@@ -63,7 +63,7 @@ struct ConnectionFormView: View {
                         Image(systemName: showPassword ? "eye.slash" : "eye")
                     }
                     .buttonStyle(.borderless)
-                    .help(showPassword ? "Passwort verbergen" : "Passwort anzeigen")
+                    .help(showPassword ? Text("Passwort verbergen") : Text("Passwort anzeigen"))
                 }
             }
 
@@ -86,7 +86,7 @@ struct ConnectionFormView: View {
                                    slot: .clientCertificate) { profile.clientCertificate = nil }
                     certificateRow("Privater Schlüssel",
                                    fileName: profile.clientKey == nil ? nil : (profile.clientKeyFileName ?? "gespeichert"),
-                                   detail: profile.clientKey == nil ? nil : "im Schlüsselbund",
+                                   detail: profile.clientKey == nil ? nil : String(localized: "im Schlüsselbund"),
                                    slot: .clientKey) {
                         profile.clientKey = nil
                         profile.clientKeyFileName = nil
@@ -176,12 +176,12 @@ struct ConnectionFormView: View {
                 }
                 .keyboardShortcut(.return)
                 .disabled(profile.validationError != nil)
-                .help(profile.validationError ?? "Speichern und verbinden")
+                .help(profile.validationError ?? String(localized: "Speichern und verbinden"))
             }
         }
     }
 
-    private func certificateRow(_ title: String, fileName: String?, detail: String?,
+    private func certificateRow(_ title: LocalizedStringKey, fileName: String?, detail: String?,
                                 slot: CertificateSlot, remove: @escaping () -> Void) -> some View {
         LabeledContent(title) {
             HStack {
@@ -220,19 +220,19 @@ struct ConnectionFormView: View {
             switch slot {
             case .ca:
                 guard !CertificateLoader.certificates(from: data).isEmpty else {
-                    importError = "„\(file.fileName)“ enthält kein gültiges Zertifikat."
+                    importError = String(localized: "„\(file.fileName)“ enthält kein gültiges Zertifikat.")
                     return
                 }
                 profile.caCertificate = file
             case .clientCertificate:
                 guard !CertificateLoader.certificates(from: data).isEmpty else {
-                    importError = "„\(file.fileName)“ enthält kein gültiges Zertifikat."
+                    importError = String(localized: "„\(file.fileName)“ enthält kein gültiges Zertifikat.")
                     return
                 }
                 profile.clientCertificate = file
             case .clientKey:
                 guard String(data: data, encoding: .utf8)?.contains("PRIVATE KEY-----") == true else {
-                    importError = "„\(file.fileName)“ enthält keinen PEM-Schlüssel."
+                    importError = String(localized: "„\(file.fileName)“ enthält keinen PEM-Schlüssel.")
                     return
                 }
                 profile.clientKey = data

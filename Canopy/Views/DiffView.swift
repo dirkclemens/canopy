@@ -18,7 +18,7 @@ struct DiffView: View {
                 Label(new.receivedAt.formatted(date: .omitted, time: .standard), systemImage: "plus.square")
                     .foregroundStyle(.green)
                 Spacer()
-                Text(added == 0 && removed == 0 ? "identisch" : "+\(added) / −\(removed) Zeilen")
+                (added == 0 && removed == 0 ? Text("identisch") : Text("+\(added) / −\(removed) Zeilen"))
                     .foregroundStyle(.secondary)
             }
             .font(.callout.monospacedDigit())

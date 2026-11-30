@@ -7,6 +7,9 @@ enum DetailTab: String, CaseIterable, Identifiable {
     case diff = "Vergleich"
 
     var id: String { rawValue }
+
+    /// Name shown in the UI; the raw value stays as stored.
+    var title: String { String(localized: String.LocalizationValue(rawValue)) }
 }
 
 /// Shows the payload of the selected topic in different formats, plus history,
@@ -97,9 +100,9 @@ struct MessageDetailView: View {
                 .help("Topic kopieren")
             }
             HStack(spacing: 14) {
-                metadata("Typ", PayloadFormatter.detect(message.payload).rawValue)
+                metadata("Typ", PayloadFormatter.detect(message.payload).title)
                 metadata("QoS", "\(message.qos.rawValue)")
-                metadata("Retained", message.retained ? "ja" : "nein")
+                metadata("Retained", message.retained ? String(localized: "ja") : String(localized: "nein"))
                 metadata("Größe", PayloadFormatter.byteCountString(message.size))
                 metadata("Empfangen", message.receivedAt.formatted(date: .omitted, time: .standard))
                 metadata("Anzahl", "\(node.messageCount)")
@@ -110,19 +113,19 @@ struct MessageDetailView: View {
             VStack(alignment: .leading) {
                 HStack(alignment: .top){
                     Picker("Ansicht", selection: $tabRaw) {
-                        ForEach(DetailTab.allCases) { Text($0.rawValue).tag($0.rawValue) }
+                        ForEach(DetailTab.allCases) { Text($0.title).tag($0.rawValue) }
                     }
                     .pickerStyle(.segmented)
                     .labelsHidden()
                     .fixedSize()
                     if tab != .chart {
                         Picker("Format", selection: $formatRaw) {
-                            ForEach(PayloadFormat.allCases) { Text($0.rawValue).tag($0.rawValue) }
+                            ForEach(PayloadFormat.allCases) { Text($0.title).tag($0.rawValue) }
                         }
                         .pickerStyle(.menu)
                         .fixedSize()
                         if format == .auto {
-                            Text("→ \(PayloadFormatter.autoFormat(for: message.payload).rawValue)")
+                            Text("→ \(PayloadFormatter.autoFormat(for: message.payload).title)")
                                 .foregroundStyle(.secondary)
                                 .font(.callout)
                         }
@@ -144,7 +147,7 @@ struct MessageDetailView: View {
         .padding(12)
     }
 
-    private func metadata(_ title: String, _ value: String) -> some View {
+    private func metadata(_ title: LocalizedStringKey, _ value: String) -> some View {
         VStack(alignment: .leading, spacing: 1) {
             Text(title).font(.caption2).foregroundStyle(.secondary)
             Text(value).font(.callout.monospacedDigit())
@@ -246,8 +249,8 @@ struct PropertiesView: View {
             if let correlation = properties.correlationData {
                 row("Correlation-Data", String(data: correlation, encoding: .utf8) ?? PayloadFormatter.hexDump(correlation))
             }
-            if let utf8 = properties.payloadIsUTF8 { row("Payload-Format", utf8 ? "UTF-8" : "binär") }
-            if let expiry = properties.messageExpiryInterval { row("Ablauf", "\(expiry) s") }
+            if let utf8 = properties.payloadIsUTF8 { row(String(localized: "Payload-Format"), utf8 ? "UTF-8" : String(localized: "binär")) }
+            if let expiry = properties.messageExpiryInterval { row(String(localized: "Ablauf"), "\(expiry) s") }
             ForEach(properties.userProperties) { property in
                 row(property.key, property.value, isUser: true)
             }
@@ -261,7 +264,7 @@ struct PropertiesView: View {
         GridRow {
             Text(key)
                 .foregroundStyle(isUser ? Color.accentColor : .secondary)
-                .help(isUser ? "User Property" : "MQTT 5 Property")
+                .help(isUser ? Text("User Property") : Text("MQTT 5 Property"))
             Text(value)
                 .font(.system(.callout, design: .monospaced))
                 .textSelection(.enabled)

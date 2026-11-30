@@ -8,8 +8,8 @@ enum CertificateError: LocalizedError {
 
     var errorDescription: String? {
         switch self {
-        case .invalidCACertificate(let name): "CA-Zertifikat „\(name)“ ist ungültig"
-        case .invalidClientIdentity(let reason): "Client-Zertifikat/Schlüssel ungültig: \(reason)"
+        case .invalidCACertificate(let name): String(localized: "CA-Zertifikat „\(name)“ ist ungültig")
+        case .invalidClientIdentity(let reason): String(localized: "Client-Zertifikat/Schlüssel ungültig: \(reason)")
         }
     }
 }

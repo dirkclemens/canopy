@@ -9,10 +9,10 @@ enum ConnectionState: Equatable {
 
     var label: String {
         switch self {
-        case .disconnected: "Getrennt"
-        case .connecting: "Verbinde …"
-        case .connected: "Verbunden"
-        case .failed(let reason): "Fehler: \(reason)"
+        case .disconnected: String(localized: "Getrennt")
+        case .connecting: String(localized: "Verbinde …")
+        case .connected: String(localized: "Verbunden")
+        case .failed(let reason): String(localized: "Fehler: \(reason)")
         }
     }
 
@@ -55,7 +55,7 @@ final class MQTTClientService {
             client = adapter
             state = .connecting
             if !adapter.connect() {
-                state = .failed("Verbindung konnte nicht gestartet werden")
+                state = .failed(String(localized: "Verbindung konnte nicht gestartet werden"))
             }
         } catch {
             state = .failed(error.localizedDescription)
@@ -110,7 +110,7 @@ final class MQTTClientService {
 
     private func handleRefused(_ reason: String, _ id: UUID) {
         guard id == connectionID else { return }
-        state = .failed("Broker lehnt ab: \(reason)")
+        state = .failed(String(localized: "Broker lehnt ab: \(reason)"))
     }
 
     private func handleDisconnect(_ error: Error?, _ id: UUID) {
@@ -119,9 +119,9 @@ final class MQTTClientService {
         if let error {
             state = .failed(error.localizedDescription)
         } else if state == .connecting {
-            state = .failed("Verbindung abgelehnt")
+            state = .failed(String(localized: "Verbindung abgelehnt"))
         } else {
-            state = .failed("Verbindung getrennt")
+            state = .failed(String(localized: "Verbindung getrennt"))
         }
     }
 
