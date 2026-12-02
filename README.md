@@ -132,9 +132,8 @@ TASKS.md                                Ablaufplan und offene Punkte
   PKCS#12-Dateien und verschlüsselte Schlüssel werden noch nicht unterstützt
 - Payloads über 200 KB werden ohne Syntax-Highlighting angezeigt
 
-Weitere geplante Punkte stehen in [TASKS.md](TASKS.md).
 
 ## Lizenz
 
 [PolyForm Noncommercial License 1.0.0](LICENSE) – Nutzung, Änderung und Weitergabe sind
-für nicht-kommerzielle Zwecke erlaubt. Copyright 2026 Dirk Clemens.
+für nicht-kommerzielle Zwecke erlaubt. 

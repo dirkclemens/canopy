@@ -3,3 +3,6 @@ xcuserdata/
 DerivedData/
 build/
 *.xcuserstate
+TASKS.md
+# local build counter (see the "Build counter" script phase)
+.buildcounter
