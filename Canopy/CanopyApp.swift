@@ -1,5 +1,6 @@
 import AboutKit
 import SwiftUI
+import UpdateKit
 
 @main
 struct CanopyApp: App {
@@ -9,7 +10,7 @@ struct CanopyApp: App {
     init() {
         // No network calls while the app hosts unit tests.
         if ProcessInfo.processInfo.environment["XCTestConfigurationFilePath"] == nil {
-            UpdateChecker.checkForUpdate()
+            Updater.shared.start(.app)
         }
     }
 
@@ -27,6 +28,7 @@ struct CanopyApp: App {
                 NewWindowButton()
             }
             AboutCommands(configuration: .canopy)
+            UpdateCommands()
         }
     }
 }

@@ -14,6 +14,10 @@
   },
   "packages": [
     {
+      "kind": "local",
+      "path": "../UpdateKit",
+    },
+    {
       "kind": "remote",
       "repository": "https://github.com/emqx/CocoaMQTT.git",
       "version": {
@@ -72,6 +76,10 @@
         }, {
           "package": "AboutKit",
           "product-name": "AboutKit",
+          "build-phase": { "build-phase": "frameworks" },
+        }, {
+          "package": "UpdateKit",
+          "product-name": "UpdateKit",
           "build-phase": { "build-phase": "frameworks" },
         },
       ],

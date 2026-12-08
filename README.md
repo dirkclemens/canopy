@@ -42,6 +42,7 @@ verschiedenen Formaten an.
 **Oberfläche**
 - Fensterposition und -größe sowie alle Trennlinien (Baum ↔ Details, Payload ↔ Verlauf,
   Details ↔ Senden) werden gespeichert; Doppelklick auf eine Trennlinie setzt sie zurück
+- Meldet neue Versionen und verlinkt auf den Download
 
 ## Voraussetzungen
 
